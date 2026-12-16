@@ -74,3 +74,5 @@ The PDF uses 12-point Times New Roman for body text. On Windows the script check
 ## Scope
 
 The most common outline is only about 8.3% of the dataset. Among the 1,960 below-threshold test wafers, 1,917 had at most seven failures. The primary problem therefore mostly separates very low failure rates from much higher ones. The 20% comparison is harder. The full-map study endpoint is known only retrospectively. No throughput, escape cost, device reliability or fab process diagnosis follows from the replay.
+
+<!-- Summary of 12-probe wafer screening methods and results. -->
