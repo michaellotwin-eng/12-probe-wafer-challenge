@@ -1,3 +1,4 @@
+# Generation of the wafer screening paper and figures.
 """Render the paper and stand-alone figures after verify.py."""
 import os,csv,sys
 from pathlib import Path
