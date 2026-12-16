@@ -1,0 +1,7 @@
+*.npz
+*.pkl
+*.zip
+__pycache__/
+.venv/
+results/
+*-check.png
