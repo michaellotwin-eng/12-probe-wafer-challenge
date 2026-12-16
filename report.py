@@ -45,9 +45,6 @@ def line(x,y,u,v,color=rule,w=.6,dash=()):
     c.setDash([])
 def page(n,title):
     global y
-    txt(58,38,'MICHAEL LOTWIN     /     SEMICONDUCTOR ENGINEERING',9,'B',muted)
-    txt(554,38,'DECEMBER 2026',9,'B',muted,'right')
-    line(58,47,554,47)
     txt(58,760,'The 12-Probe Wafer Challenge',10,'T',muted)
     txt(554,760,str(n),10,'B',muted,'right')
     line(58,745,554,745)
