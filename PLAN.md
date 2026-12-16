@@ -1,4 +1,4 @@
-# The 12-Probe Wafer Challenge
+# 12-Probe Wafer Screening
 ## Protocol recorded before replay
 
 Use the most frequent exact valid mask (shape plus all nonzero locations) with at least 24 sites. Keep all labels, including missing. Audit globally. Remove every copy of cross-lot duplicates from the experiment and keep the first occurrence of within-lot copies. Target unique maps on this grid only. Partition surviving lots by seeded hash 50/25/25 for development, calibration and test. Never split a lot. Stop for missing lot IDs. Require at least 30 distinct lots per class on validation and test for comparative inference.

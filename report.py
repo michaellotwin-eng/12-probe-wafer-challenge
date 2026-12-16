@@ -25,7 +25,7 @@ rates=select('rates',10)
 assert np.allclose([float(r['matched_miss']) for r in rates],[.070256,.11812,.11812],atol=.000002)
 file='The-12-Probe-Wafer-Challenge.pdf'
 c=Canvas(file,pagesize=(612,792),invariant=1)
-c.setTitle('The 12-Probe Wafer Challenge')
+c.setTitle('12-Probe Wafer Screening')
 c.setAuthor('Michael Lotwin')
 ink='#182835'
 muted='#405562'
@@ -45,7 +45,7 @@ def line(x,y,u,v,color=rule,w=.6,dash=()):
     c.setDash([])
 def page(n,title):
     global y
-    txt(58,760,'The 12-Probe Wafer Challenge',10,'T',muted)
+    txt(58,760,'12-Probe Wafer Screening',10,'T',muted)
     txt(554,760,str(n),10,'B',muted,'right')
     line(58,745,554,745)
     txt(58,82,title,20,'B')
@@ -75,12 +75,12 @@ def table(xs,rows):
         y+=21
     y+=6
 
-page(1,'The 12-Probe Wafer Challenge')
-txt(58,106,'Can adaptive sampling improve the decision to inspect an entire wafer?',15)
+page(1,'12-Probe Wafer Screening')
+txt(58,106,'A retrospective comparison of fixed, randomized and adaptive sampling',15)
 txt(58,131,'Michael Lotwin',12,'B')
 y=164
 heading('Abstract')
-para('A wafer may contain hundreds of individual chips, or dies. If an engineer can test only 12 before deciding whether to inspect the rest, should a failed test redirect the remaining probes? This study replayed three sampling plans on 10,112 previously unseen wafer maps from 823 manufacturing lots. Each map had 710 valid sites. The primary study classified a wafer as bad if at least 10% of its sites failed. At a matched 10% rate of unnecessary scans, fixed sampling missed 7.03% of bad wafers. Both randomized plans missed 11.81%. The adaptive plan missed 4.79 percentage points more than the fixed plan (95% paired interval, 4.21 to 5.40). The choice of initial sites mattered more than local follow-up under this decision rule.')
+para('A wafer may contain hundreds of individual chips, or dies. With only 12 tests available, probing near a failed die reduces coverage elsewhere on the wafer. This study replayed three sampling plans on 10,112 previously unseen wafer maps from 823 manufacturing lots. Each map had 710 valid sites. The primary study classified a wafer as bad if at least 10% of its sites failed. At a matched 10% rate of unnecessary scans, fixed sampling missed 7.03% of bad wafers. Both randomized plans missed 11.81%. The adaptive plan missed 4.79 percentage points more than the fixed plan (95% paired interval, 4.21 to 5.40). The choice of initial sites mattered more than local follow-up under this decision rule.')
 heading('1. Introduction')
 para('Before a wafer is cut into individual chips, a probe can make electrical contact with a die to test whether it works. Recording the result at each position creates a wafer map. A complete map reveals where failures occurred, but a screening decision must be made with only a fraction of that information.')
 para('Consider two wafers with the same number of failed dies. On one, most failures lie next to one another. On the other, they are scattered. If a probe lands inside the cluster, testing its neighbors may find several more failures. Those tests also leave distant parts of the wafer unexamined. Whether the extra local evidence helps depends on the decision the engineer still needs to make.')
@@ -192,7 +192,7 @@ para('Differences subtract rings from adaptive before rounding. Positive values 
 end()
 page(5,'4. Discussion')
 heading('4.1 A location effect on one wafer grid')
-para('On wafers above the primary threshold, the center site failed 61.9% of the time. The average over all valid sites was 16.8%. On wafers below the threshold, the center site failed only 0.51% of the time. That contrast suggested a direct check. Would the fixed plan still perform well if it kept both rings but replaced the center probe?')
+para('On wafers above the primary threshold, the center site failed 61.9% of the time. The average over all valid sites was 16.8%. On wafers below the threshold, the center site failed only 0.51% of the time. A sensitivity analysis isolated the contribution of the center probe by replacing it while retaining both rings.')
 para('Replacing the center with a uniformly selected unused site and recalibrating raised the miss rate from 7.03% to 15.60% at 9.81% unnecessary scans. Rotating the rings in five-degree increments while retaining the center gave miss rates from 5.37% to 8.32%. These exploratory tests suggest that the fixed design benefited from its center position. The maps alone cannot explain the physical origin of that difference.')
 heading('4.2 Limits of the evidence')
 para('Only 97 held-out maps had pattern annotations. Evaluator-defined geometric groups therefore used full-map failure locations after scoring. Among 132 edge-heavy bad wafers, rings missed 4.34% and adaptive sampling missed 10.87%. Among 6,170 diffuse bad wafers, the corresponding rates were 7.44% and 11.68%. No bad wafer met the compact-cluster definition. The repository gives the geometry rules and support counts.')

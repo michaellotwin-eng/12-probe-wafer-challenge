@@ -1,12 +1,12 @@
-[![The 12-Probe Wafer Challenge — paper abstract by Michael Lotwin](abstract.png)](The-12-Probe-Wafer-Challenge.pdf)
+[![12-Probe Wafer Screening — paper abstract by Michael Lotwin](abstract.png)](The-12-Probe-Wafer-Challenge.pdf)
 
 [Read the full paper (PDF)](The-12-Probe-Wafer-Challenge.pdf) · [Study protocol](PLAN.md) · [Results tables](reference/grid12/) · [Reproduction instructions](#reproduce-from-scratch)
 
 ## Introduction
 
-A wafer carries many individual chips, called dies. A probe touches one die at a time to test whether it works. Suppose the first six tests find a failure. Should the next probes check nearby dies for a cluster, or continue across the wafer to look for problems elsewhere?
+A semiconductor wafer contains individual chips, called dies. Electrical probes test each die for failure. With a limited sample, testing near a failed die can reveal a local cluster while reducing coverage elsewhere on the wafer.
 
-This retrospective study uses completed WM-811K wafer maps to replay that decision. Each policy sees the same wafer outline and only the outcomes at the sites it visits. A separate evaluator sees the full map. It counts two kinds of errors, releasing a wafer that met the study threshold and requesting a full scan on one that did not.
+This retrospective study uses completed WM-811K wafer maps to compare three sampling strategies for deciding when to inspect an entire wafer. Each policy sees the same wafer outline and only the outcomes at the sites it visits. A separate evaluator sees the full map. It counts two kinds of errors, releasing a wafer that met the study threshold and requesting a full scan on one that did not.
 
 ## Methods
 
