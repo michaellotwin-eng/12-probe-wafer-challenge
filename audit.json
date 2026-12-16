@@ -1,0 +1,51 @@
+{
+  "sha256": "1d04fccb3dd3176b276878b926b20fead7e077c5751e4d353ea9741a5e7b5c65",
+  "rows": 811457,
+  "lots": 46293,
+  "missing_lots": 0,
+  "repeated_lot_index": 0,
+  "cells_0_1_2": [
+    422404108,
+    1393453681,
+    100437508
+  ],
+  "die_count_mismatch": 0,
+  "masks": 15967,
+  "unique_maps": 696599,
+  "repeat_groups": 32630,
+  "cross_lot_groups": 32392,
+  "cross_lot_rows": 146881,
+  "shape": [
+    32,
+    29
+  ],
+  "mask_hash": "768a2c91ec7f14e7add0bccf0a6d048f87fe6c385615e6a8838f59a2739ecc39",
+  "sites": 710,
+  "modal_rows": 66959,
+  "modal_cross_removed": 23673,
+  "retained": 43283,
+  "labels": {
+    "": 42971,
+    "Loc": 62,
+    "Random": 15,
+    "Edge-Ring": 14,
+    "Edge-Loc": 180,
+    "Donut": 4,
+    "Scratch": 11,
+    "Center": 26
+  },
+  "partitions": [
+    {
+      "rows": 21751,
+      "lots": 1803
+    },
+    {
+      "rows": 11420,
+      "lots": 930
+    },
+    {
+      "rows": 10112,
+      "lots": 823
+    }
+  ]
+}
