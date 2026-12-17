@@ -1,6 +1,8 @@
-# 12-Probe Wafer Screening
+# Fixed and Adaptive Sampling for Wafer Screening
 
-**[Read the full paper (PDF)](paper.pdf)** · [Extended report and replays](The-12-Probe-Wafer-Challenge.pdf) · [Study protocol](PLAN.md) · [Results tables](reference/grid12/) · [Reproduction instructions](#reproduce-from-scratch)
+**[Read the full paper (PDF)](paper.pdf)** · [Original single-grid report and replays](The-12-Probe-Wafer-Challenge.pdf) · [Study protocol](PLAN.md) · [Grid A](reference/center_grid/) · [Grid B](reference/center_second/) · [Reproduction instructions](#reproduce-from-scratch)
+
+**Finding.** Giving every policy the same first probe reversed the original ranking on one grid. On the second grid, fixed rings and both center-first designs missed almost no above-threshold wafers. At the primary operating point, adaptive follow-up changed no decisions on either grid.
 
 ## Introduction
 
@@ -12,7 +14,29 @@ This retrospective study uses completed WM-811K wafer maps to compare three samp
 
 The study compared a fixed center-and-rings pattern, randomized sampling across angular sectors, and a two-stage policy that redirects probes toward failures. The primary threshold was 71 failures among 710 sites. A lot is a group of wafers processed together. Keeping lots intact and removing duplicate maps prevented the same wafer pattern or lot from appearing in both calibration and test data.
 
+After the original comparison, both randomized policies were given the same center site as fixed rings. The full comparison was repeated on the second most frequent exact outline, with 515 sites and a threshold of 52 failures. The second grid uses its own validation rules. Both grids use the original lot hash and duplicate exclusions.
+
 ## Results
+
+### Shared-center extension
+
+Miss rates among above-threshold wafers at a matched 10% unnecessary-scan rate, with 12 probes and a 10% failed-die study threshold.
+
+| Policy | A · 710 sites | B · 515 sites |
+|---|---:|---:|
+| Fixed center and rings | 7.03% | 0.00% |
+| Balanced | 11.81% | 2.70% |
+| Adaptive | 11.81% | 2.70% |
+| Center + balanced | 5.48% | 0.02% |
+| Center + adaptive | 5.48% | 0.02% |
+
+**Grid A** contained 10,112 test wafers from 823 lots. Adding the center reduced adaptive misses by 6.33 percentage points (95% paired lot-bootstrap interval 6.04 to 6.64). Center-balanced sampling beat rings by 1.54 points (1.04 to 2.05). Both randomized policies made identical primary decisions once their first six sites were shared.
+
+**Grid B** contained 6,160 test wafers from 713 lots. Center-adaptive minus rings was +0.021 percentage points (0.000 to 0.061). The center alone failed on 5,519 of 5,530 above-threshold wafers and none of the 630 below the threshold. Zero observed misses for rings gives no guarantee on future lots.
+
+The [four-page paper](paper.pdf) compares locked and matched rates and plots both grids. With validation rules held fixed, unnecessary scans for rings and center-balanced sampling were 9.96% and 9.74% on A, and 8.15% and 10.78% on B. Matching interpolates test curves for comparison only.
+
+### Original single-grid comparison
 
 At 12 probes, the fixed pattern missed **7.03%** of above-threshold wafers against **11.81%** for each randomized policy at the same 10% unnecessary-scan rate. The adaptive-minus-fixed difference was **+4.79 percentage points** (95% paired lot-bootstrap interval +4.21 to +5.40). The comparison used 10,112 held-out wafers from 823 lots.
 
@@ -26,13 +50,22 @@ At the secondary 20% threshold, a single failure no longer settled the decision.
 
 ## Discussion
 
-The fixed pattern benefited from probing the center. In an exploratory check, replacing only that probe with a uniformly selected unused site raised misses to 15.60% after recalibration. A follow-up study could give both policies the same center probe and repeat the experiment on another grid. These results describe one historical grid and a count-based decision rule. The thresholds are study choices and cannot qualify production release.
+The original result confounded the center location with the sampling strategy. Replacing just the center of the fixed pattern raised misses to 15.60% after recalibration in an exploratory check. The extension tests the converse by adding the center to the randomized plans. The first grid is a post hoc analysis. The second is a different outline from the same archive.
 
-
+At the 5% and 10% study thresholds a first-stage failure already guaranteed escalation. With no first-stage failure the adaptive policy kept the balanced plan. At the 20% threshold those decisions could diverge. At matched scans, center-adaptive minus center-balanced misses were −0.15 points on A (95% interval −1.14 to +0.82) and −2.26 on B (−5.41 to +0.20). On B the improvement over rings was 5.67 points, but that comparison changes both coverage and follow-up. Secondary intervals are exploratory.
 
 ## Conclusion
 
-The fixed center-and-rings pattern missed the fewest above-threshold wafers at a matched unnecessary-scan rate on this grid. Local follow-up can influence the decision only while the scan rule remains undecided. A second grid and a shared center probe would help separate the value of that location from the value of adaptation.
+At the primary operating point, center-balanced sampling is preferable on A. Fixed rings remain a simple choice on B. Neither grid supports adding adaptive follow-up to the shared-center plan at this operating point. The archive cannot establish how a new production lot will behave.
+
+## Shared-center experiment
+
+The extension tests whether the original ranking depended on where sampling began. It was designed after inspecting the first grid. The second grid was selected by outline frequency and lot availability, without using policy performance. All comparisons use 12 distinct tests per decision.
+
+- **Selection.** Rank exact masks by raw frequency, with source order breaking ties. Apply the same global duplicate exclusions as the original study. Continue in frequency order to the first mask with at least 12 sites and 60 distinct remaining lots, the minimum possible for disjoint validation and test sets with 30 lots each. Check both classes separately for at least 30 lots in each split at each threshold. The second-ranked outline met these criteria. Report unsupported cells without estimates. See [second-grid audit](second_audit.json).
+- **Pairing.** Preserve the original rings, balanced and adaptive replays. Take the fixed design’s first valid site nearest the normalized centroid, with row-major tie breaking. For each randomized plan replace its first site with that center, swapping if the center already occurs. Center-balanced retains the other scheduled sites. Center-adaptive receives the same six observations and applies the original redirection rule. The modification can displace one sector sample. It tests a center-first design at constant cost.
+- **Inference.** Use identical lot assignments, maps and 16 paired starts. Recalibrate separately on validation lots for every grid, policy and study threshold. Store tie probabilities before test scoring. Report validation-locked test rates and the matched diagnostic separately. Recompute the matched operating point in each of 2,000 paired lot resamples. Intervals condition on the observed random starts. No grid pooling, cross-grid transfer of fitted cutoffs or production claims.
+- **Reading the files.** [Original grid](reference/center_grid/) and [second grid](reference/center_second/) contain support counts, frozen rules, rates, full curves and paired intervals. Rates are fractions. In paired.csv each delta is policy minus baseline, so a negative miss difference favors the first policy. In support.csv center_bad and center_good count failures of the center site in the two full-map classes.
 
 ## Data and use
 
@@ -56,15 +89,22 @@ python study.py
 python diagnostics.py
 python verify.py
 python report.py
+
+# Two-grid extension
+python audit.py /path/to/LSWMD.pkl --second
+python center.py
+python check_center.py
 ```
 
-The numeric analysis needs only NumPy. The last three packages support PDF and PNG output. Run from the repository root. The last step reproduces the five-page paper for this exact protocol, with pinned prose and numerical checks. If changing an experiment, review the new CSVs and write new conclusions. The report is not a general-purpose result generator.
+The numeric analysis needs only NumPy. The last three packages support PDF and PNG output. Run from the repository root. The original report.py reproduces the five-page single-grid supplement for this exact protocol, with pinned prose and numerical checks. If changing an experiment, review the new CSVs and write new conclusions. The report is not a general-purpose result generator.
 
-The PDF uses 12-point Times New Roman for body text. On Windows the script checks the system font directory. Elsewhere, set `TNR_DIR` to a local folder containing licensed Times New Roman regular and bold fonts (times.ttf and timesbd.ttf, or the corresponding long names). Without them, the script announces a fallback to Times. No font files are redistributed.
+The current [paper](paper.pdf) uses Latin Modern Roman. To rebuild it after the checks, set the environment variable `LM_DIR` to a directory containing [LM-regular.ttf, LM-bold.ttf and LM-italic.ttf](https://github.com/vincentdoerig/latex-css/tree/master/fonts) and run `python center_paper.py`. The script draws tables and curves from the results. The text interprets this specific run.
+
+The original single-grid supplement uses 12-point Times New Roman for body text. On Windows the script checks the system font directory. Elsewhere, set `TNR_DIR` to a local folder containing licensed Times New Roman regular and bold fonts (times.ttf and timesbd.ttf, or the corresponding long names). Without them, the script announces a fallback to Times. No font files are redistributed.
 
 ## Design and files
 
-[PLAN.md](PLAN.md) records the pre-replay design. It is a local protocol, not an externally registered study. The analysis uses one grid without resizing. [audit.json](audit.json) contains the audit. Split assignment uses the first byte of SHA-256 of `probe12-v1/` followed by the lot name, modulo four. Buckets 0 and 1 are development, 2 validation, 3 test. Development data were inspected for support only. No fitted model or pattern labels are needed. Exact duplicates need not be erroneous records. Removing them changes the target population, so do not use these class frequencies as production prevalence.
+[PLAN.md](PLAN.md) records the pre-replay design. It is a local protocol, not an externally registered study. The original analysis uses one grid without resizing. The extension runs separately on each native grid. [audit.json](audit.json) contains the audit. Split assignment uses the first byte of SHA-256 of `probe12-v1/` followed by the lot name, modulo four. Buckets 0 and 1 are development, 2 validation, 3 test. Development data were inspected for support only. No fitted model or pattern labels are needed. Exact duplicates need not be erroneous records. Removing them changes the target population, so do not use these class frequencies as production prevalence.
 
 - `audit.py` creates grid.npz and unique.npz locally. It hashes shape and row-major cells before splitting. The main population excludes every cross-lot match. The secondary population takes the first source occurrence of each distinct map, 44,188 rows. Both use one representative per retained map. The sensitivity analysis changes the population and randomized draws, with fresh calibration.
 - `policies.py` takes only an outline, random numbers and observed first-stage bits. Fixed sites are snapped to the nearest valid coordinate in normalized axes, at radii 0, 0.52 and 0.90. Middle and outer counts are B/2 minus one and B/2. Balanced sampling draws from equal-population angular sectors with a random circular offset and alternates sectors. Adaptation redirects min(2 × first-stage hits, ceil(B/4)) final sites to nearest untested neighbors by Euclidean distance in grid cells, using row-major ties. This is a two-stage policy. No second-stage outcomes are used to redirect later probes. Probes are distinct within each replay. All policies use the full budget even when an early call is possible.
@@ -77,4 +117,4 @@ The PDF uses 12-point Times New Roman for body text. On Windows the script check
 
 ## Scope
 
-The most common outline is only about 8.3% of the dataset. Among the 1,960 below-threshold test wafers, 1,917 had at most seven failures. The primary problem therefore mostly separates very low failure rates from much higher ones. The 20% comparison is harder. The full-map study endpoint is known only retrospectively. No throughput, escape cost, device reliability or fab process diagnosis follows from the replay.
+On grid A, the most common outline is only about 8.3% of the dataset. Among the 1,960 below-threshold test wafers, 1,917 had at most seven failures. The primary problem therefore mostly separates very low failure rates from much higher ones. The 20% comparison is harder. The full-map study endpoint is known only retrospectively. No throughput, escape cost, device reliability or fab process diagnosis follows from the replay.

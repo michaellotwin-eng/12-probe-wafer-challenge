@@ -67,15 +67,28 @@ def main():
         if owner.setdefault(key,lot[i])!=lot[i]: cross.add(key)
         keys.append(key)
         ids.append(mask)
-    mode=masks.most_common(1)[0][0]
-    selected=[i for i,k in enumerate(ids) if k==mode]
-    seen=set()
-    keep=[]
-    for i in selected:
-        key=keys[i]
-        if key not in cross and key not in seen:
-            keep.append(i)
-            seen.add(key)
+    second = sys.argv[2:] == ['--second']
+    if sys.argv[2:] and not second:
+        raise SystemExit('Usage: python audit.py LSWMD.pkl [--second]')
+    # Rank by raw outline frequency only. Counter breaks ties by source order.
+    skipped=[]
+    for rank, (mode, frequency) in enumerate(masks.most_common(),1):
+        if second and rank==1:
+            continue
+        selected=[i for i,k in enumerate(ids) if k==mode]
+        seen=set()
+        keep=[]
+        for i in selected:
+            key=keys[i]
+            if key not in cross and key not in seen:
+                keep.append(i)
+                seen.add(key)
+        if not second or (len(set(lot[keep]))>=60 and sizes[keep[0]]>=12):
+            break
+        skipped.append(dict(rank=rank,rows=frequency,mask_hash=mode.hex(),
+            retained=len(keep),lots=len(set(lot[keep])),sites=int(sizes[selected[0]])))
+    else:
+        raise ValueError('No second outline with enough independent lots')
     mask=raw[keep[0]].x!=0
     data=np.stack([raw[i].x[mask]==2 for i in keep])
     assert np.all(sizes[keep]==mask.sum())
@@ -95,6 +108,15 @@ def main():
     for j in range(3):
         z=sp==j
         info['partitions'].append(dict(rows=int(z.sum()),lots=len(set(lot[keep][z]))))
+    if second:
+        info['outline_rank']=rank
+        info['skipped']=skipped
+        for name in ('rows','cross_removed'):
+            info['selected_'+name]=info.pop('modal_'+name)
+        Path('second_audit.json').write_text(json.dumps(info,indent=2))
+        np.savez_compressed('second.npz',mask=mask,x=data,lot=lot[keep],row=keep,sp=sp)
+        print(info)
+        return
     print(info)
     Path('audit.json').write_text(json.dumps(info,indent=2))
     np.savez_compressed('grid.npz',mask=mask,x=data,lot=lot[keep],row=keep,sp=sp,label=lab[keep])

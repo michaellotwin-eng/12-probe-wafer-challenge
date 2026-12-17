@@ -1,0 +1,52 @@
+{
+  "sha256": "1d04fccb3dd3176b276878b926b20fead7e077c5751e4d353ea9741a5e7b5c65",
+  "rows": 811457,
+  "lots": 46293,
+  "missing_lots": 0,
+  "repeated_lot_index": 0,
+  "cells_0_1_2": [
+    422404108,
+    1393453681,
+    100437508
+  ],
+  "die_count_mismatch": 0,
+  "masks": 15967,
+  "unique_maps": 696599,
+  "repeat_groups": 32630,
+  "cross_lot_groups": 32392,
+  "cross_lot_rows": 146881,
+  "shape": [
+    25,
+    27
+  ],
+  "mask_hash": "f2c1caa13317b8126ba4968d054c9b348939841617acfa34b8b551739e43c829",
+  "sites": 515,
+  "retained": 25155,
+  "labels": {
+    "": 23268,
+    "Edge-Loc": 76,
+    "Center": 1771,
+    "Loc": 13,
+    "Random": 12,
+    "Edge-Ring": 12,
+    "Scratch": 3
+  },
+  "partitions": [
+    {
+      "rows": 12394,
+      "lots": 1391
+    },
+    {
+      "rows": 6601,
+      "lots": 721
+    },
+    {
+      "rows": 6160,
+      "lots": 713
+    }
+  ],
+  "outline_rank": 2,
+  "skipped": [],
+  "selected_rows": 45710,
+  "selected_cross_removed": 20538
+}
