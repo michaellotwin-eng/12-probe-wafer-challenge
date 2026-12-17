@@ -1,6 +1,6 @@
-[![12-Probe Wafer Screening — paper abstract by Michael Lotwin](abstract.png)](The-12-Probe-Wafer-Challenge.pdf)
+# 12-Probe Wafer Screening
 
-[Read the full paper (PDF)](The-12-Probe-Wafer-Challenge.pdf) · [Study protocol](PLAN.md) · [Results tables](reference/grid12/) · [Reproduction instructions](#reproduce-from-scratch)
+**[Read the full paper (PDF)](paper.pdf)** · [Extended report and replays](The-12-Probe-Wafer-Challenge.pdf) · [Study protocol](PLAN.md) · [Results tables](reference/grid12/) · [Reproduction instructions](#reproduce-from-scratch)
 
 ## Introduction
 
@@ -8,7 +8,7 @@ A semiconductor wafer contains individual chips, called dies. Electrical probes 
 
 This retrospective study uses completed WM-811K wafer maps to compare three sampling strategies for deciding when to inspect an entire wafer. Each policy sees the same wafer outline and only the outcomes at the sites it visits. A separate evaluator sees the full map. It counts two kinds of errors, releasing a wafer that met the study threshold and requesting a full scan on one that did not.
 
-## Methods
+## Methodology
 
 The study compared a fixed center-and-rings pattern, randomized sampling across angular sectors, and a two-stage policy that redirects probes toward failures. The primary threshold was 71 failures among 710 sites. A lot is a group of wafers processed together. Keeping lots intact and removing duplicate maps prevented the same wafer pattern or lot from appearing in both calibration and test data.
 
@@ -29,6 +29,10 @@ At the secondary 20% threshold, a single failure no longer settled the decision.
 The fixed pattern benefited from probing the center. In an exploratory check, replacing only that probe with a uniformly selected unused site raised misses to 15.60% after recalibration. A follow-up study could give both policies the same center probe and repeat the experiment on another grid. These results describe one historical grid and a count-based decision rule. The thresholds are study choices and cannot qualify production release.
 
 
+
+## Conclusion
+
+The fixed center-and-rings pattern missed the fewest above-threshold wafers at a matched unnecessary-scan rate on this grid. Local follow-up can influence the decision only while the scan rule remains undecided. A second grid and a shared center probe would help separate the value of that location from the value of adaptation.
 
 ## Data and use
 
@@ -74,5 +78,3 @@ The PDF uses 12-point Times New Roman for body text. On Windows the script check
 ## Scope
 
 The most common outline is only about 8.3% of the dataset. Among the 1,960 below-threshold test wafers, 1,917 had at most seven failures. The primary problem therefore mostly separates very low failure rates from much higher ones. The 20% comparison is harder. The full-map study endpoint is known only retrospectively. No throughput, escape cost, device reliability or fab process diagnosis follows from the replay.
-
-<!-- Summary of 12-probe wafer screening methods and results. -->
